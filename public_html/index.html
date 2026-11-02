@@ -114,9 +114,79 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}footer a{
 @media(max-width:600px){.top .wrap{gap:8px}.top .brand{font-size:15px;line-height:1.15;max-width:136px}.top .brand span{display:block}.top .logo{width:32px;height:32px;border-radius:10px}.hero{padding:40px 0 48px}.hero .bubbles{display:none}.cards{grid-template-columns:1fr}.daily,.team{padding:18px}.mf{padding:16px}.rec b{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .daily-links{margin-bottom:18px}section[id],.daily[id]{scroll-margin-top:86px}.label-table{width:100%;border-collapse:collapse;margin:12px 0}.label-table th,.label-table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.mf .carb-options{flex-wrap:wrap}.mf .carb-options button{flex:1 1 40%}.card:focus-visible{outline:3px solid var(--green);outline-offset:3px}.daily-links{grid-template-columns:repeat(2,minmax(0,1fr))}.reading-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.reading-link{display:flex;flex-direction:column;padding:20px;border:1px solid var(--line);border-radius:20px;background:#fff;text-decoration:none}.reading-source{font-size:13px;font-weight:800;color:var(--green)}.reading-link h3{margin:6px 0;font:600 22px/1.2 'Fredoka',sans-serif;color:var(--forest)}.reading-link p{color:var(--muted);line-height:1.5;margin-bottom:14px}.reading-action{margin-top:auto;color:var(--green);font-weight:800}.reading-link:hover{border-color:var(--green);box-shadow:0 8px 20px rgba(23,63,53,.08)}.reading-link:focus-visible{outline:3px solid var(--green);outline-offset:3px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:600px){.daily-links,.reading-links{grid-template-columns:1fr}}
+/* ---- showcase (2026-11) ---- */
+.welcome{position:relative;z-index:31;background:linear-gradient(90deg,#0f2f28,#1d5a47 50%,#0f2f28);color:#e8f7ef;font-size:14px}
+.welcome .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;min-height:42px;padding:6px 34px 6px 0;text-align:center}
+.welcome b{font-weight:800;color:#fff}.welcome a{color:var(--sun);font-weight:800;text-decoration:none;white-space:nowrap}.welcome a:hover{text-decoration:underline}
+.welcome .langs{display:inline-flex;flex-wrap:wrap;gap:2px 12px}
+.welcome button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:99px;background:rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer}
+.welcome button:hover{background:rgba(255,255,255,.2)}
+.hero{padding:54px 0 70px;background:radial-gradient(900px 420px at 85% 10%,rgba(143,227,189,.22),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(255,209,102,.12),transparent 60%),linear-gradient(140deg,#123a30,#2a7559)}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:36px;align-items:center}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;font-weight:700;color:#cfe9dc}.trust span{display:inline-flex;align-items:center;gap:6px}
+.cgm{position:relative;padding:18px 18px 12px;border-radius:26px;background:linear-gradient(160deg,rgba(9,32,26,.78),rgba(18,58,47,.62));border:1px solid rgba(169,240,207,.25);box-shadow:0 30px 60px rgba(4,20,16,.45),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+.cgm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.cgm-title{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#a9f0cf}.cgm-title small{display:block;font-weight:700;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.55);font-size:12px}
+.seg{display:inline-flex;padding:3px;border-radius:99px;background:rgba(255,255,255,.1)}.seg button{min-height:32px;padding:4px 11px;border:0;border-radius:99px;background:none;color:#d5eee2;font:800 12.5px 'Nunito';cursor:pointer}.seg button.on{background:#fff;color:var(--forest)}.seg button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.cgm-read{display:flex;align-items:center;gap:14px;margin:4px 0 2px}
+.cgm-big{font:600 54px/1 'Fredoka',sans-serif;color:#fff;font-variant-numeric:tabular-nums;min-width:2.4ch;transition:color .3s}
+.cgm-big small{font:700 14px 'Nunito';color:rgba(255,255,255,.6);margin-left:4px}
+.cgm-arrow{display:grid;place-items:center;width:42px;height:42px;border-radius:99px;background:rgba(169,240,207,.18);font-size:24px;color:#a9f0cf;transition:background .3s,color .3s}
+.cgm-meta{margin-left:auto;text-align:right;font-size:13px;color:rgba(255,255,255,.65);line-height:1.35}.cgm-meta b{display:block;font-size:15px;color:#fff}
+.cgm[data-state=high] .cgm-big{color:#ffd166}.cgm[data-state=high] .cgm-arrow{background:rgba(255,209,102,.18);color:#ffd166}
+.cgm[data-state=low] .cgm-big{color:#ff8a80}.cgm[data-state=low] .cgm-arrow{background:rgba(255,138,128,.2);color:#ff8a80}
+.cgm svg{display:block;width:100%;height:auto;overflow:visible}
+.cgm-foot{display:flex;align-items:center;gap:12px;margin-top:4px;font-size:12.5px;color:rgba(255,255,255,.62)}
+.tir{display:flex;align-items:center;gap:8px;color:#fff;font-weight:800}.tir svg{width:34px;height:34px;transform:rotate(-90deg)}.tir circle{fill:none;stroke-width:4}
+.cgm-event{margin-left:auto;font-weight:800;color:#fff;min-height:1.2em}
+.you{margin-top:-34px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+.journey{position:relative;overflow:hidden;margin-top:44px;padding:34px 28px 30px;border-radius:30px;background:linear-gradient(150deg,#fffaf0,#f3fbf6 60%,#eef4ff);border:1px solid var(--line)}
+.journey::after{content:'';position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,209,102,.35),transparent 70%);pointer-events:none}
+.kicker{display:inline-block;margin-bottom:8px;padding:5px 11px;border-radius:99px;background:var(--forest);color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.stagebar{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:24px 0 18px}
+.stagebar .track{position:absolute;left:10%;right:10%;top:29px;height:4px;border-radius:9px;background:#dfe9e3}.stagebar .track i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#2f7d61,#ffd166);transition:width .5s ease}
+.stagebar [role=tab]{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 4px 6px;border:0;background:none;cursor:pointer;font:800 14px 'Nunito';color:var(--muted);text-align:center}
+.stagebar [role=tab] .ic{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#fff;border:3px solid #dfe9e3;font-size:28px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.stagebar [role=tab].past .ic{border-color:#8fcfb2}
+.stagebar [role=tab][aria-selected=true]{color:var(--forest)}.stagebar [role=tab][aria-selected=true] .ic{transform:scale(1.12);border-color:var(--green);box-shadow:0 10px 24px rgba(47,125,97,.28)}
+.stagebar [role=tab]:focus-visible{outline:none}.stagebar [role=tab]:focus-visible .ic{outline:3px solid var(--sun);outline-offset:3px}
+.stagebar small{display:block;font-weight:700;font-size:12px;color:#8a9a93}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stage[hidden]{display:none}.stage.enter{animation:stagein .45s ease}@keyframes stagein{from{opacity:0;transform:translateY(10px)}}
+.stage h3{grid-column:1/-1;font:600 clamp(24px,3.4vw,30px)/1.15 'Fredoka',sans-serif;color:var(--forest)}.stage h3 span{display:block;margin-top:4px;font:700 15px/1.45 'Nunito';color:var(--muted)}
+.stage .box{padding:18px 18px 14px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.stage .box h4{display:flex;align-items:center;gap:8px;margin-bottom:8px;font:800 12px 'Nunito';letter-spacing:.1em;text-transform:uppercase}
+.stage .hard h4{color:#b24a3f}.stage .helps h4{color:var(--green)}
+.stage ul{list-style:none;display:grid;gap:9px}.stage li{position:relative;padding-left:22px;line-height:1.5;color:#34463f}
+.stage .hard li::before{content:'';position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;background:#ff8a80}
+.stage .helps li::before{content:'✓';position:absolute;left:2px;top:0;font-weight:900;color:var(--green)}
+.practise{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--forest)}
+.practise a{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:99px;background:var(--forest);color:#fff;text-decoration:none;font-size:14px;transition:transform .15s}.practise a:hover{transform:translateY(-2px)}
+.practise .src{margin-left:auto;font-weight:700;font-size:12.5px;color:var(--muted)}.practise .src a{display:inline;padding:0;background:none;color:var(--green);font-size:12.5px}
+.pros{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:6px}
+.topics{padding:22px;border-radius:24px;background:#fff;border:1px solid var(--line)}
+.topics table{width:100%;border-collapse:collapse;font-size:14.5px}.topics th{padding:0 8px 8px;text-align:left;font:800 11.5px 'Nunito';letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.topics td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}.topics td:first-child{font-weight:800;color:var(--forest);white-space:nowrap}.topics td:first-child a{text-decoration:none}.topics td:first-child a:hover{text-decoration:underline}
+.tag{display:inline-block;margin:2px 3px 2px 0;padding:3px 8px;border-radius:99px;background:#eef6f1;color:#2b5e4c;font-size:12px;font-weight:800}
+.qrcard{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px;border-radius:24px;background:linear-gradient(160deg,#173f35,#2a7559);color:#fff;text-align:center}
+.qrcard img{width:176px;height:176px;padding:10px;border-radius:18px;background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.qrcard b{font:600 24px/1.15 'Fredoka',sans-serif}.qrcard p{color:#cfe6dc;font-size:14.5px;line-height:1.5}
+.qrcard .cta{justify-content:center}
+.promise{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.promise div{padding:14px;border-radius:18px;background:#fff;border:1px solid var(--line);font-size:13.5px;color:var(--muted);line-height:1.4}.promise b{display:block;margin-bottom:2px;font:600 17px 'Fredoka',sans-serif;color:var(--forest)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:26px}.pros{grid-template-columns:1fr}.promise{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.stagebar{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}.stagebar [role=tab]{font-size:11.5px}.stagebar small{display:none}.stagebar [role=tab] .ic{width:48px;height:48px;font-size:22px}.stagebar .track{top:22px}.stage{grid-template-columns:1fr}.journey{padding:24px 16px}.practise .src{margin-left:0;width:100%}}
+@media(max-width:600px){.hero{padding:34px 0 58px}.cgm{padding:14px 12px 10px;border-radius:22px}.cgm-big{font-size:44px}.welcome{font-size:13px}.welcome .wrap{padding-right:40px}.cgm-title{font-size:12px;letter-spacing:.03em}.topics{padding:14px}.topics td:first-child{white-space:normal}.welcome .wrap{justify-content:flex-start;text-align:left;padding-left:2px}}
 </style>
 </head>
 <body>
+<div class="welcome notranslate" id="welcome" hidden translate="no"><div class="wrap">
+<span>🌎 <b>Welcome</b>, paediatric diabetes teams from around the world</span>
+<span class="langs"><a data-tl="pt" lang="pt-BR" href="#">🇧🇷 Bem-vindos! Ver em português</a><a data-tl="es" lang="es" href="#">Bienvenidos · en español</a></span>
+<button type="button" id="welcome-close" aria-label="Close welcome message">×</button>
+</div></div>
 <header class="top"><div class="wrap">
 <span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 64 64"><path d="M32 6C32 6 13 29 13 42a19 19 0 0 0 38 0C51 29 32 6 32 6z" fill="#8fe3bd"/></svg></span>
 <a class="brand" href="/">Diabetes <span>Learning Hub</span></a>
@@ -125,12 +195,22 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}footer a{
 
 <main>
 <section class="hero">
-<div class="bubbles" aria-hidden="true"><span style="right:8%;top:18%">🍎</span><span style="right:22%;top:58%;animation-delay:1s">🏃</span><span style="right:5%;top:62%;animation-delay:2s">🩸</span><span style="right:30%;top:14%;animation-delay:3s">🎮</span></div>
-<div class="wrap">
-<span class="pill">🎮 Free diabetes games &amp; training</span>
+<div class="wrap hero-grid">
+<div>
+<span class="pill">🧒 Children &amp; young people with Type 1 diabetes</span>
 <h1>Learn about diabetes <em>the fun way.</em></h1>
-<p>Quick games for kids, teens, parents and carers. Free, with no sign-up.</p>
-<div class="cta"><a class="btn sun" href="#games">Pick a game →</a><a class="btn glass" href="#daily">Daily challenges</a></div>
+<p>Quick, playful games that help children, teens, families and schools feel confident with Type 1 diabetes, from spotting a hypo to counting carbs.</p>
+<div class="cta"><a class="btn sun" href="#games">Pick a game →</a><a class="btn glass" href="#growing-up">Growing up with Type 1</a></div>
+<div class="trust"><span>✅ Free, no sign-up</span><span>🚫 No adverts</span><span>🔒 No personal data</span><span>🌍 10 languages</span></div>
+</div>
+<figure class="cgm" id="cgm" data-state="in" aria-labelledby="cgm-cap">
+<div class="cgm-head"><div class="cgm-title" id="cgm-cap">Sam’s school day on a CGM<small>Illustrative example · target <span id="cgm-range">3.9–10.0 mmol/L</span></small></div>
+<div class="seg" id="cgm-units" role="group" aria-label="Glucose units"><button type="button" data-u="mmol">mmol/L</button><button type="button" data-u="mgdl">mg/dL</button></div></div>
+<div class="cgm-read" aria-hidden="true"><div class="cgm-big"><span id="cgm-value">6.6</span><small id="cgm-unit">mmol/L</small></div><span class="cgm-arrow" id="cgm-arrow">→</span>
+<div class="cgm-meta"><b id="cgm-time">06:00</b><span id="cgm-state">In range</span></div></div>
+<svg id="cgm-svg" viewBox="0 0 600 220" role="img" aria-label="A glucose trace over 24 hours: rises after breakfast, lunch and tea, a dip during PE and a smaller dip overnight, spending most of the day inside the target range."></svg>
+<div class="cgm-foot"><span class="tir"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" stroke="rgba(255,255,255,.15)"/><circle id="cgm-ring" cx="18" cy="18" r="15" stroke="#a9f0cf" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><span><span id="cgm-tir">0%</span> time in range</span></span><span class="cgm-event" id="cgm-event" aria-hidden="true"></span></div>
+</figure>
 </div>
 </section>
 
@@ -143,6 +223,58 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}footer a{
 <div class="badges" id="badges"></div>
 </div>
 </div>
+
+<section class="journey reveal" id="growing-up" aria-labelledby="growing-title">
+<span class="kicker">Paediatric diabetes</span>
+<h2 id="growing-title">Growing up with Type 1 🌱</h2>
+<p class="sub" style="max-width:720px;margin-bottom:0">Every age brings different challenges for children, families and the people who care for them. Tap a stage to see what makes it hard, what helps, and which games practise those skills.</p>
+<div id="stages">
+<div class="stagebar" role="tablist" aria-label="Stages of growing up with Type 1 diabetes">
+<div class="track" aria-hidden="true"><i id="stage-progress"></i></div>
+<button type="button" role="tab" id="st-1" aria-controls="sp-1"><span class="ic" aria-hidden="true">🔍</span>Diagnosis<small>Spotting it early</small></button>
+<button type="button" role="tab" id="st-2" aria-controls="sp-2"><span class="ic" aria-hidden="true">🧸</span>Under 5s<small>Tiny doses, big swings</small></button>
+<button type="button" role="tab" id="st-3" aria-controls="sp-3"><span class="ic" aria-hidden="true">🎒</span>School years<small>Sharing the care</small></button>
+<button type="button" role="tab" id="st-4" aria-controls="sp-4"><span class="ic" aria-hidden="true">🎧</span>Teens<small>Hormones &amp; feelings</small></button>
+<button type="button" role="tab" id="st-5" aria-controls="sp-5"><span class="ic" aria-hidden="true">🎓</span>Moving on<small>Taking the wheel</small></button>
+</div>
+
+<div class="stage" role="tabpanel" id="sp-1" aria-labelledby="st-1" tabindex="0">
+<h3>Spotting it early<span>The first signs are easy to miss, and children can become very unwell quickly.</span></h3>
+<div class="box hard"><h4>⚠️ What makes it hard</h4><ul><li>The <strong>4 Ts</strong> (Toilet, Thirsty, Tired, Thinner) can look like a bug, a growth spurt or a busy term.</li><li>Many children are already in diabetic ketoacidosis (DKA) by the time Type 1 is diagnosed.</li><li>Families have to learn a huge amount in the first few days.</li></ul></div>
+<div class="box helps"><h4>💡 What helps</h4><ul><li>A same-day finger-prick glucose test when any of the 4 Ts appear.</li><li>Short, repeated learning in the first weeks, not everything at once.</li><li>Knowing it is nobody’s fault: Type 1 is autoimmune, not caused by diet.</li></ul></div>
+<div class="practise">Practise: <a href="#myth">🤔 Myth or Fact</a><a href="type1-parent-quiz.html">🧭 Parent Skills</a><span class="src">Source: <a href="https://www.nhs.uk/conditions/type-1-diabetes/symptoms/" target="_blank" rel="noopener noreferrer">NHS: Type 1 symptoms ↗</a></span></div>
+</div>
+
+<div class="stage" role="tabpanel" id="sp-2" aria-labelledby="st-2" tabindex="0" hidden>
+<h3>Tiny doses, big swings<span>Babies and toddlers can’t tell you how they feel, and eating is rarely predictable.</span></h3>
+<div class="box hard"><h4>⚠️ What makes it hard</h4><ul><li>A hypo can look like a tantrum, clinginess or sleepiness.</li><li>Small children need very small insulin doses, and a little goes a long way.</li><li>Fussy eating makes it hard to match insulin to food, and night-time worry breaks parents’ sleep.</li></ul></div>
+<div class="box helps"><h4>💡 What helps</h4><ul><li>A glucose sensor (CGM) with alarms that can be shared with a parent’s phone.</li><li>Pumps and closed loop systems that can give very small, precise doses.</li><li>Training for everyone who looks after the child: nursery staff, grandparents and babysitters.</li></ul></div>
+<div class="practise">Practise: <a href="symptom-sorter.html">🚦 Symptom Sorter</a><a href="type1-parent-quiz.html">🧭 Parent Skills</a><span class="src">Source: <a href="https://www.diabetes.org.uk/living-with-diabetes/life-with-diabetes/children-and-diabetes" target="_blank" rel="noopener noreferrer">Diabetes UK: children ↗</a></span></div>
+</div>
+
+<div class="stage" role="tabpanel" id="sp-3" aria-labelledby="st-3" tabindex="0" hidden>
+<h3>Sharing the care<span>For six hours a day, teachers, dinner staff and coaches are part of the diabetes team.</span></h3>
+<div class="box hard"><h4>⚠️ What makes it hard</h4><ul><li>PE, playtime, parties and school trips all change glucose.</li><li>Staff change every year and need to know the signs of a hypo.</li><li>Children want to do things themselves but still need a safety net.</li></ul></div>
+<div class="box helps"><h4>💡 What helps</h4><ul><li>An individual healthcare plan agreed with the school. In England, schools must support pupils with medical conditions.</li><li>Hypo treatment always close by, and never sending a child with a hypo to the office alone.</li><li>Building skills step by step, like reading food labels and counting carbs.</li></ul></div>
+<div class="practise">Practise: <a href="day-with-sam.html">📈 A Day with Sam</a><a href="#carb-detective">🔎 Carb Detective</a><a href="symptom-sorter.html">🚦 Symptom Sorter</a><span class="src">Source: <a href="https://www.gov.uk/government/publications/supporting-pupils-at-school-with-medical-conditions--3" target="_blank" rel="noopener noreferrer">GOV.UK: medical conditions at school ↗</a></span></div>
+</div>
+
+<div class="stage" role="tabpanel" id="sp-4" aria-labelledby="st-4" tabindex="0" hidden>
+<h3>Hormones, independence &amp; feelings<span>Puberty changes the body’s insulin needs just as young people take on more of their own care.</span></h3>
+<div class="box hard"><h4>⚠️ What makes it hard</h4><ul><li>Puberty hormones make insulin work less well, so doses often need to go up.</li><li>Missed doses and diabetes burnout are common, and the risk of DKA rises.</li><li>Worries about weight can lead to disordered eating, including skipping insulin. Exams, parties and alcohol bring new decisions.</li></ul></div>
+<div class="box helps"><h4>💡 What helps</h4><ul><li>Regular check-ins on emotional wellbeing and diabetes distress as part of routine care.</li><li>Technology such as hybrid closed loop systems to share the load.</li><li>Teamwork, not blame: a glucose reading is information, not a test result.</li></ul></div>
+<div class="practise">Practise: <a href="hybrid-closed-loop-quiz.html">🔄 Closed Loop Pumps</a><a href="type1-food-groups-quiz.html">🥗 Food Groups</a><a href="#myth">🤔 Myth or Fact</a><span class="src">Source: <a href="https://www.diabetes.org.uk/living-with-diabetes/emotional-wellbeing" target="_blank" rel="noopener noreferrer">Diabetes UK: emotional wellbeing ↗</a></span></div>
+</div>
+
+<div class="stage" role="tabpanel" id="sp-5" aria-labelledby="st-5" tabindex="0" hidden>
+<h3>Taking the wheel<span>Moving from children’s to adult services is a big step for young people and their families.</span></h3>
+<div class="box hard"><h4>⚠️ What makes it hard</h4><ul><li>Young people can lose touch with care when they move to adult clinics.</li><li>University, work and living away from home, often without a parent nearby.</li><li>New rules and risks: driving (DVLA), alcohol and nights out.</li></ul></div>
+<div class="box helps"><h4>💡 What helps</h4><ul><li>A planned move with a young adult clinic and a named contact.</li><li>Practising self-management well before the move.</li><li>Peer support from other young people with Type 1.</li></ul></div>
+<div class="practise">Practise: <a href="indian-food-quiz.html">🥘 Food Choices</a><a href="uk-gi-quiz.html">🍞 High or Low GI?</a><a href="#myth">🤔 Myth or Fact</a><span class="src">Source: <a href="https://www.gov.uk/diabetes-driving" target="_blank" rel="noopener noreferrer">GOV.UK: diabetes and driving ↗</a></span></div>
+</div>
+</div>
+<p class="sub" style="margin:16px 0 0;font-size:13px">Topics follow the areas covered by the <a href="https://www.ispad.org/resources/ispad-clinical-practice-consensus-guidelines.html" target="_blank" rel="noopener noreferrer">ISPAD Clinical Practice Consensus Guidelines</a> and UK guidance from the NHS and Diabetes UK. This is general learning, not a care plan.</p>
+</section>
 
 <section class="block" id="daily" aria-labelledby="daily-section-title">
 <h2 id="daily-section-title">Daily challenges 📅</h2>
@@ -185,6 +317,32 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}footer a{
 </div>
 </section>
 
+
+<section class="block reveal" id="for-teams" aria-labelledby="teams-title">
+<h2 id="teams-title">For diabetes teams, schools &amp; clinics 🩺</h2>
+<p class="sub">Recommend a game in clinic, use one in a school training session, or put the poster up in the waiting room. Every game ends with links to trusted guidance.</p>
+<div class="pros">
+<div class="topics"><table>
+<thead><tr><th scope="col">Game</th><th scope="col">Topics practised</th></tr></thead>
+<tbody>
+<tr><td><a href="symptom-sorter.html">🚦 Symptom Sorter</a></td><td><span class="tag">Hypoglycaemia</span><span class="tag">Hyperglycaemia</span><span class="tag">When to get help</span></td></tr>
+<tr><td><a href="day-with-sam.html">📈 A Day with Sam</a></td><td><span class="tag">School</span><span class="tag">Exercise</span><span class="tag">CGM trends</span><span class="tag">Hypo treatment</span></td></tr>
+<tr><td><a href="type1-parent-quiz.html">🧭 Parent Skills</a></td><td><span class="tag">Sick days</span><span class="tag">Ketones &amp; DKA</span><span class="tag">Severe hypos</span></td></tr>
+<tr><td><a href="hybrid-closed-loop-quiz.html">🔄 Closed Loop Pumps</a></td><td><span class="tag">Insulin delivery technology</span><span class="tag">Exercise</span><span class="tag">Pump safety</span></td></tr>
+<tr><td><a href="#carb-detective">🔎 Carb Detective</a></td><td><span class="tag">Carb counting</span><span class="tag">Food labels</span><span class="tag">Children’s portions</span></td></tr>
+<tr><td><a href="type1-food-groups-quiz.html">🥗 Food Groups</a> · <a href="uk-gi-quiz.html">🍞 GI</a> · <a href="indian-food-quiz.html">🥘 Food Choices</a></td><td><span class="tag">Nutrition</span><span class="tag">Glycaemic index</span><span class="tag">Culturally diverse diets</span></td></tr>
+<tr><td><a href="#myth">🤔 Myth or Fact</a></td><td><span class="tag">90 statements</span><span class="tag">Diagnosis</span><span class="tag">Wellbeing</span><span class="tag">Travel</span></td></tr>
+</tbody></table></div>
+<div class="qrcard"><img src="/qr.svg" alt="QR code linking to salsbury.co.uk" width="176" height="176" loading="lazy"><b>Scan to play</b><p>Free on any phone, tablet or computer. Works offline once installed, and can be shown in 10 languages.</p><div class="cta"><a class="btn sun" href="poster.html">🖨️ Print a clinic poster</a></div></div>
+</div>
+<div class="promise">
+<div><b>🔒 Private</b>No accounts and no tracking. Scores stay on the player’s own device.</div>
+<div><b>📚 Sourced</b>NHS, Diabetes UK and McCance &amp; Widdowson food data.</div>
+<div><b>🧒 Child-friendly</b>Short rounds, plain words and children’s portion sizes.</div>
+<div><b>🌍 Multilingual</b>Urdu, Somali, Arabic, Farsi, Portuguese, Spanish and more.</div>
+</div>
+</section>
+
 <section class="block" id="useful-links" aria-labelledby="useful-links-title">
 <h2 id="useful-links-title">Useful links &amp; further reading 📚</h2>
 <p class="sub">Explore the topics in our games with trusted UK information for young people, families, carers and school staff. Links open in a new tab; most resources are in English.</p>
@@ -224,7 +382,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}footer a{
 </div>
 </details>
 
-<nav aria-label="Reading and games"><a href="#useful-links">Useful links</a><a href="symptom-sorter.html">Symptom Sorter</a><a href="day-with-sam.html">A Day with Sam</a><a href="uk-gi-quiz.html">High or Low GI?</a><a href="type1-food-groups-quiz.html">Food Groups</a><a href="hybrid-closed-loop-quiz.html">Closed Loop Pumps</a><a href="type1-parent-quiz.html">Parent Skills</a><a href="indian-food-quiz.html">Asian Food Choices</a></nav>
+<nav aria-label="Reading and games"><a href="#growing-up">Growing up with Type 1</a><a href="#for-teams">For diabetes teams</a><a href="poster.html">Clinic poster</a><a href="#useful-links">Useful links</a><a href="symptom-sorter.html">Symptom Sorter</a><a href="day-with-sam.html">A Day with Sam</a><a href="uk-gi-quiz.html">High or Low GI?</a><a href="type1-food-groups-quiz.html">Food Groups</a><a href="hybrid-closed-loop-quiz.html">Closed Loop Pumps</a><a href="type1-parent-quiz.html">Parent Skills</a><a href="indian-food-quiz.html">Asian Food Choices</a></nav>
 Diabetes Learning Hub · Free diabetes games and training · Guidance links to <a href="https://www.diabetes.org.uk/" rel="noopener">Diabetes UK</a> and the <a href="https://www.nhs.uk/" rel="noopener">NHS</a>
 </div></footer>
 
@@ -359,8 +517,9 @@ paint();daily();
 })();
 </script>
 <script src="/daily-challenges.js?v=20261009-2"></script>
-<script src="/language.js?v=20261004-2"></script>
+<script src="/language.js?v=20261102"></script>
 <script src="/pwa.js?v=20261004-2"></script>
+<script src="/showcase.js?v=20261102"></script>
 </body>
 </html>
 

@@ -8,7 +8,9 @@ var languages=[
  ['so','🇸🇴','Somali','Soomaali'],
  ['ar','🇸🇦','Arabic','العربية'],
  ['fa','🇮🇷','Farsi','فارسی'],
- ['pt','🇵🇹','Portuguese','Português'],
+ ['pt','🇧🇷','Portuguese (Brazil)','Português (Brasil)'],
+ ['pt-PT','🇵🇹','Portuguese (Portugal)','Português (Portugal)'],
+ ['es','🇪🇸','Spanish','Español'],
  ['it','🇮🇹','Italian','Italiano'],
  ['sv','🇸🇪','Swedish','Svenska']
 ];

@@ -14,7 +14,8 @@ Static quiz site served at https://salsbury.co.uk.
 
 | File | Quiz |
 |---|---|
-| `index.html` | Hub page: progress, recommended game, badges, daily Myth or Fact challenge |
+| `index.html` | Hub page: animated CGM hero (mmol/L or mg/dL), progress, badges, daily challenges, "Growing up with Type 1" stages, section for diabetes teams |
+| `poster.html` | Printable A4 clinic poster with QR code (`qr.svg` links to `https://salsbury.co.uk/?qr=1`, so scans show in the access log) |
 | `day-with-sam.html` | A Day with Sam: day-long glucose simulation for parents |
 | `symptom-sorter.html` | Symptom Sorter: low / high / get help now, against the clock |
 | `type1-food-groups-quiz.html` | Type 1 Diabetes Food Groups |
@@ -57,3 +58,7 @@ Every HTML page loads `language.js`. It adds a keyboard-accessible language menu
 The compact header contains the logo and language menu; FAQ is a collapsible footer section. All pages load `pwa.js`, which registers `/sw.js` on the original site and offers a footer Install app action. Chromium's native install prompt is used when available; other browsers receive platform-specific instructions. The manifest defines the app identity, scope, standalone display and 192/512 pixel icons.
 
 The service worker precaches public English game pages and local assets, and uses network-first retrieval with a cache fallback. External translation and guidance links still need an internet connection. Browser scores remain local. On each release bump the cache name in sw.js and keep ASSETS query versions aligned with HTML script versions. Run `node tests/pwa.cjs` for manifest and offline-cache checks.
+
+## Showcase (2026-11)
+
+`showcase.js` (homepage only) draws the illustrative CGM day in the hero, runs the "Growing up with Type 1" tabs and the scroll reveals, and shows the visitor welcome ribbon (English, Portuguese, Spanish), which hides itself from 1 December 2026 or once closed. The unit choice is saved in localStorage `dlh-unit`. `language.js` now offers Portuguese (Brazil), Portuguese (Portugal) and Spanish as well.
