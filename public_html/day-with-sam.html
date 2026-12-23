@@ -15,14 +15,14 @@ header{display:flex;align-items:center;gap:11px;padding:20px clamp(18px,4vw,34px
 .home{margin-left:auto;color:var(--green);font-size:13px;font-weight:700;text-decoration:none}.home:hover{text-decoration:underline}
 main{padding:clamp(24px,5vw,46px)}
 .screen{display:none}.screen.active{display:block}
-.eyebrow{margin-bottom:12px;color:var(--green);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.eyebrow{margin-bottom:12px;color:var(--green);font-size:11.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
 h1{font:700 clamp(35px,7vw,57px)/1.02 'Fredoka',sans-serif;letter-spacing:-1px;color:var(--forest)}
 .lead{margin:18px 0 20px;color:var(--muted);line-height:1.65}
 .daily-card{margin:0 0 20px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--mint)}.daily-card h2{font:600 23px Fredoka,sans-serif;color:var(--forest)}.daily-card p{margin:7px 0;font-size:14px}.daily-card small{color:var(--muted);font-size:12px}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 20px}
 .how div{padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:13px;line-height:1.45;color:var(--muted)}.how b{display:block;margin-bottom:4px;color:var(--forest);font-size:14px}
 .safety{margin:20px 0;padding:15px 17px;color:#704b0f;background:var(--amberp);border:1px solid #efd9a7;border-radius:13px;font-size:13px;line-height:1.55}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 22px;border:0;border-radius:99px;color:#fff;background:var(--forest);font:700 15px 'Nunito';cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 22px;border:0;border-radius:99px;color:#fff;background:var(--forest);font:700 15px 'Nunito',sans-serif;cursor:pointer}
 .btn:hover{filter:brightness(1.08)}.btn:focus-visible,.option:focus-visible{outline:3px solid #e7ae43;outline-offset:3px}
 .btn.ghost{color:var(--forest);background:#fff;border:1.5px solid var(--line)}
 .progress{height:8px;margin-bottom:16px;background:#edf3ef;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--green),#69b893);transition:width .25s}
@@ -38,7 +38,7 @@ svg.graph{width:100%;height:150px;display:block}
 .clock{padding:5px 10px;border-radius:99px;background:var(--mint);color:var(--forest);font-size:12px;font-weight:700}
 .scene .where{color:var(--muted);font-size:13px;font-weight:600}
 .question{margin:6px 0 18px;font:600 clamp(21px,3.6vw,28px)/1.25 'Fredoka',sans-serif;color:var(--forest)}
-.options{display:grid;gap:10px}.option{width:100%;min-height:54px;padding:13px 15px;text-align:left;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:13px;font:600 14px/1.4 'Nunito';cursor:pointer}
+.options{display:grid;gap:10px}.option{width:100%;min-height:54px;padding:13px 15px;text-align:left;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:13px;font:600 14px/1.4 'Nunito',sans-serif;cursor:pointer}
 .option:not(:disabled):hover{border-color:#89bca6;background:#f7fbf9}.option:disabled{cursor:default}
 .option.best{color:#075d49;background:var(--mint);border-color:var(--green)}.option.ok{color:#704b0f;background:var(--amberp);border-color:#e0bf72}.option.poor{color:#8c2f3a;background:var(--redp);border-color:var(--red)}.option.dim{opacity:.5}
 .feedback{margin-top:14px;padding:14px 16px;border:1px solid transparent;border-radius:13px;display:none;font-size:13.5px;line-height:1.55}.feedback.show{display:block}
@@ -167,7 +167,7 @@ function finish(){show('results');const max=events.length*2,inR=readings.filter(
  Hub.record('day-with-sam',pts,max);Hub.renderNext($('next-games'),'day-with-sam',{shareText:'I scored '+pts+'/'+max+' on A Day with Sam ('+daily.key+'): '+daily.day.title+'. Can you beat it?'})}
 </script>
 <nav class="more-games" aria-label="More diabetes games"><a href="/">🎮 All diabetes games</a><a href="symptom-sorter.html">Symptom Sorter</a><a href="day-with-sam.html">A Day with Sam</a><a href="uk-gi-quiz.html">High or Low GI?</a><a href="type1-food-groups-quiz.html">Food Groups</a><a href="hybrid-closed-loop-quiz.html">Closed Loop Pumps</a><a href="type1-parent-quiz.html">Parent Skills</a><a href="indian-food-quiz.html">Asian Food Choices</a></nav>
-<style>.more-games{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;width:min(100% - 28px,820px);margin:22px auto 30px;font:700 13px Nunito,sans-serif}.more-games a{color:#2f7d61;text-decoration:none}.more-games a:hover{text-decoration:underline}.more-games a:first-child{color:#173f35}</style>
+<style>.more-games{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;width:min(100% - 28px,820px);margin:22px auto 30px;font:700 13px Nunito,sans-serif}.more-games a{padding:7px 2px;color:#2f7d61;text-decoration:none}.more-games a:hover{text-decoration:underline}.more-games a:first-child{color:#173f35}</style>
 <script src="/language.js?v=20261102"></script>
 <script src="/pwa.js?v=20261004-2"></script>
 </body>
