@@ -1,21 +1,10 @@
 /* Homepage showcase: animated CGM day (mmol/L or mg/dL), "Growing up with Type 1" stages
-   and the visitor welcome ribbon. No data leaves the browser. */
+   No data leaves the browser. */
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id)};
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-
-/* ---------- Welcome ribbon (shown during November 2026 only) ---------- */
-(function(){
- var r=$('welcome');if(!r)return;
- var now=new Date(),end=new Date('2026-12-01T00:00:00Z');
- if(now>=end||store.get('dlh-welcome-closed')==='1'){r.remove();return}
- r.hidden=false;
- var page='https://salsbury.co.uk/';
- r.querySelectorAll('a[data-tl]').forEach(function(a){a.href='https://translate.google.com/translate?sl=en&tl='+a.dataset.tl+'&u='+encodeURIComponent(page)});
- $('welcome-close').onclick=function(){store.set('dlh-welcome-closed','1');r.remove()};
-})();
 
 /* ---------- Animated CGM day ---------- */
 (function(){

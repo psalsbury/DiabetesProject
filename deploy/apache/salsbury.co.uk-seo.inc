@@ -11,10 +11,10 @@ ErrorDocument 404 /404.html
 AddType application/manifest+json .webmanifest
 
 <IfModule mod_headers.c>
-  <FilesMatch "\.(png|svg|ico|webmanifest)$">
+  <FilesMatch "\.(png|svg|ico|webmanifest|woff2)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
-  <FilesMatch "\.js$">
+  <FilesMatch "\.(js|css)$">
     Header set Cache-Control "public, max-age=86400"
   </FilesMatch>
   <FilesMatch "\.(html|xml|txt)$">

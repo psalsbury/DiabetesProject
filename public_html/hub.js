@@ -23,6 +23,8 @@ function pct(g){return g&&g.max?g.best/g.max:0}
 function recommend(excludeId,n){var s=load();var list=GAMES.filter(function(g){return g.id!==excludeId});
  list.sort(function(a,b){var A=s.games[a.id],B=s.games[b.id];if(!A!==!B)return A?1:-1;if(!A)return 0;var d=pct(A)-pct(B);if(Math.abs(d)>.001)return d;return(A.last||0)-(B.last||0)});
  return list.slice(0,n||2).map(function(g){var p=s.games[g.id];return{game:g,reason:!p?'New to you':pct(p)<.8?'Best '+p.best+'/'+p.max+' · beat it!':'Last played '+ago(p.last)}})}
+var TRAIN=['symptom-sorter','type1-parent','day-with-sam','type1-food-groups','hcl'];
+function training(){var s=load();return TRAIN.filter(function(id){return pct(s.games[id])>=.8}).length}
 function ago(t){if(!t)return'';var d=Math.floor((Date.now()-t)/864e5);return d<=0?'today':d===1?'yesterday':d+' days ago'}
 function badges(){var s=load(),played=GAMES.filter(function(g){return s.games[g.id]}).length,perfect=GAMES.some(function(g){var p=s.games[g.id];return p&&p.best===p.max}),st=streak(s.days),dailyDone=Object.keys(s.daily).length;
  return[
@@ -51,11 +53,11 @@ document.head.appendChild(st)}
 function renderNext(el,currentId,opts){if(!el)return;css();opts=opts||{};var s=load(),played=GAMES.filter(function(g){return s.games[g.id]}).length,recs=recommend(currentId,2),st=streak(s.days);
  var h='<h3>'+(played<GAMES.length?'Play next 👉':'Beat your best 🏆')+'</h3><div class="dlh-row">';
  recs.forEach(function(r){h+='<a class="dlh-card" href="'+r.game.url+'"><span class="dlh-ic" aria-hidden="true">'+r.game.icon+'</span><span><b>'+esc(r.game.title)+'</b><small>'+esc(r.game.blurb)+'</small><span class="dlh-why">'+esc(r.reason)+'</span></span></a>'});
- h+='</div><div class="dlh-foot"><span>'+played+' of '+GAMES.length+' games played'+(st>1?' · 🔥 '+st+' days':'')+' · <a href="/">All games</a></span>';
+ h+='</div><div class="dlh-foot"><span>'+played+' of '+GAMES.length+' games played'+(st>1?' · 🔥 '+st+' days':'')+' · <a href="/diabetes-training.html">Training: '+training()+' of '+TRAIN.length+' steps</a> · <a href="/">All games</a></span>';
  if(opts.shareText)h+='<button type="button" class="dlh-share">Share with family ↗</button>';
  h+='</div>';el.className=(el.className?el.className+' ':'')+'dlh-next';el.innerHTML=h;
  var b=el.querySelector('.dlh-share');if(b)b.onclick=function(){share(opts.shareText,b)}}
-function share(text,btn,u){var url=u||(location.origin+location.pathname);if(navigator.share){navigator.share({title:document.title,text:text,url:url}).catch(function(){});return}
+function share(text,btn,u){var url=u||(location.origin+location.pathname);if(navigator.share){navigator.share({title:u?'Diabetes Learning Hub':document.title,text:text,url:url}).catch(function(){});return}
  var full=text+' '+url;if(navigator.clipboard){navigator.clipboard.writeText(full).then(function(){btn.textContent='Link copied ✓'},function(){prompt('Copy this link:',full)})}else prompt('Copy this link:',full)}
 function celebrate(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  var c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,cols=['#ffd166','#ff8a80','#8cbcff','#8fe3bd','#c3a6ff'],P=[];
@@ -63,5 +65,5 @@ function celebrate(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: 
  for(var k=0;k<140;k++)P.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[k%5],a:Math.random()*6});
  var t0=performance.now();(function f(t){x.clearRect(0,0,W,H);P.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});
  if(t-t0<2600)requestAnimationFrame(f);else c.remove()})(t0)}
-window.Hub={celebrate:celebrate,GAMES:GAMES,load:load,save:save,record:record,recommend:recommend,renderNext:renderNext,badges:badges,streak:function(){return streak(load().days)},markDay:function(){var s=load();markDay(s);save(s)},today:today,dayDiff:dayDiff,share:share,esc:esc};
+window.Hub={celebrate:celebrate,GAMES:GAMES,load:load,save:save,record:record,recommend:recommend,training:training,TRAIN:TRAIN,renderNext:renderNext,badges:badges,streak:function(){return streak(load().days)},markDay:function(){var s=load();markDay(s);save(s)},today:today,dayDiff:dayDiff,share:share,esc:esc};
 })();

@@ -15,6 +15,8 @@ Static quiz site served at https://salsbury.co.uk.
 | File | Quiz |
 |---|---|
 | `index.html` | Hub page: animated CGM hero (mmol/L or mg/dL), progress, badges, daily challenges, "Growing up with Type 1" stages, section for diabetes teams |
+| `do-i-have-diabetes-quiz.html`, `does-my-child-have-diabetes.html` | Diabetes signs quiz (adult or child), drawn by `check.js`. See "Diabetes signs quiz" below |
+| `diabetes-training.html` | Five-step training built from existing games: 80% in each unlocks a printable certificate |
 | `poster.html` | Printable A4 clinic poster with QR code (`qr.svg` links to `https://salsbury.co.uk/?qr=1`, so scans show in the access log) |
 | `day-with-sam.html` | A Day with Sam: day-long glucose simulation for parents |
 | `symptom-sorter.html` | Symptom Sorter: low / high / get help now, against the clock |
@@ -61,4 +63,22 @@ The service worker precaches public English game pages and local assets, and use
 
 ## Showcase (2026-11)
 
-`showcase.js` (homepage only) draws the illustrative CGM day in the hero, runs the "Growing up with Type 1" tabs and the scroll reveals, and shows the visitor welcome ribbon (English, Portuguese, Spanish), which hides itself from 1 December 2026 or once closed. The unit choice is saved in localStorage `dlh-unit`. `language.js` now offers Portuguese (Brazil), Portuguese (Portugal) and Spanish as well.
+`showcase.js` (homepage only) draws the illustrative CGM day in the hero, runs the "Growing up with Type 1" tabs and the scroll reveals. The unit choice is saved in localStorage `dlh-unit`. `language.js` now offers Portuguese (Brazil), Portuguese (Portugal) and Spanish as well.
+
+
+## Diabetes signs quiz (2026-12-28)
+
+`check.js` asks about the signs on the NHS type 1, type 2 and DKA pages and sends people to 999, NHS 111, a GP, or Diabetes UK's Know Your Risk tool.
+
+- **It must only signpost.** MHRA guidance (Medical devices: software applications, Appendix 1) says software that only signposts to care is unlikely to be a medical device. Adding a likelihood, percentage, score, list of matching conditions or diagnosis could make it one. The Leicester risk score is copyright and may not be copied, so the quiz links to Diabetes UK's tool instead.
+- "Not sure" counts as yes. Any of the 4 Ts in a child means help the same day.
+- Answers are never saved or sent.
+- `tests/check.cjs` walks every possible set of answers. Run it after any change, and recheck the NHS pages (last checked 28 December 2026).
+
+## Shared styles and fonts
+
+`site.css` holds the site's own copies of Fredoka and Nunito (nothing is loaded from Google Fonts), the "About this game" text and links row, and the quiz and training page styles.
+
+## Tests
+
+`for t in check sam-days pwa site; do node tests/$t.cjs; done`. `site.cjs` checks links between pages, titles, the sitemap and that every `?v=` version matches `sw.js`.

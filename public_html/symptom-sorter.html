@@ -59,8 +59,7 @@ h1{font:700 clamp(35px,7vw,57px)/1.02 'Fredoka',sans-serif;letter-spacing:-1px;c
 <meta property="og:url" content="https://salsbury.co.uk/symptom-sorter.html"><meta property="og:title" content="Hypo or High? Symptom Sorter Diabetes Game | Diabetes Learning Hub"><meta property="og:description" content="Free diabetes game: can you spot a hypo, a high or an emergency? Sort 15 warning signs against the clock. Great diabetes training for kids, carers and schools.">
 <meta property="og:image" content="https://salsbury.co.uk/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/site.css?v=20261228">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["LearningResource", "Game"], "name": "Symptom Sorter: hypo, high or get help?", "url": "https://salsbury.co.uk/symptom-sorter.html", "description": "Free diabetes game: can you spot a hypo, a high or an emergency? Sort 15 warning signs against the clock. Great diabetes training for kids, carers and schools.", "inLanguage": "en-GB", "isAccessibleForFree": true, "learningResourceType": "game", "timeRequired": "PT4M", "audience": [{"@type": "Audience", "audienceType": "Kids and teens"}, {"@type": "Audience", "audienceType": "Parents and carers"}, {"@type": "Audience", "audienceType": "School staff"}], "teaches": ["Hypoglycaemia symptoms", "Hyperglycaemia symptoms", "Diabetic ketoacidosis warning signs"], "about": {"@type": "Thing", "name": "Diabetes"}, "isPartOf": {"@id": "https://salsbury.co.uk/#website"}, "image": "https://salsbury.co.uk/og-image.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Diabetes games", "item": "https://salsbury.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Symptom Sorter: hypo, high or get help?", "item": "https://salsbury.co.uk/symptom-sorter.html"}]}]}</script>
 </head>
 <body>
@@ -107,7 +106,7 @@ h1{font:700 clamp(35px,7vw,57px)/1.02 'Fredoka',sans-serif;letter-spacing:-1px;c
 </section>
 </main>
 </div>
-<script src="hub.js?v=20261007"></script>
+<script src="hub.js?v=20261228"></script>
 <script>
 const BANK=[
 {e:'🫨',t:'Shaky or trembling hands',b:'low',x:'Shakiness is one of the classic early hypo signs. Check the glucose and treat if under 4.'},
@@ -139,7 +138,7 @@ let deck=[],i=0,correct=0,points=0,streak=0,bestStreak=0,answered=false,t0=0,raf
 const $=id=>document.getElementById(id);
 function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
 function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
-function bestPts(){return +(localStorage.getItem(BKEY)||0)}
+function bestPts(){try{return +(localStorage.getItem(BKEY)||0)}catch(e){return 0}}
 function initBest(){const b=bestPts();$('best-line').textContent=b?'Your best: '+b+' points. Can you beat it?':''}
 function start(){
  // balanced deck: 5 of each bin, then shuffled
@@ -169,8 +168,8 @@ function finish(){show('results');$('score').textContent=correct+'/'+N;const pre
 document.addEventListener('keydown',e=>{if(!$('game').classList.contains('active'))return;if(!answered){if(e.key==='1')pick('low');else if(e.key==='2')pick('high');else if(e.key==='3')pick('urgent')}else if(e.key==='Enter'&&document.activeElement!==$('next'))advance()});
 initBest();
 </script>
-<nav class="more-games" aria-label="More diabetes games"><a href="/">🎮 All diabetes games</a><a href="symptom-sorter.html">Symptom Sorter</a><a href="day-with-sam.html">A Day with Sam</a><a href="uk-gi-quiz.html">High or Low GI?</a><a href="type1-food-groups-quiz.html">Food Groups</a><a href="hybrid-closed-loop-quiz.html">Closed Loop Pumps</a><a href="type1-parent-quiz.html">Parent Skills</a><a href="indian-food-quiz.html">Asian Food Choices</a></nav>
-<style>.more-games{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;width:min(100% - 28px,820px);margin:22px auto 30px;font:700 13px Nunito,sans-serif}.more-games a{padding:7px 2px;color:#2f7d61;text-decoration:none}.more-games a:hover{text-decoration:underline}.more-games a:first-child{color:#173f35}</style>
+<section class="about-game"><h2>About this game</h2><p>Symptom Sorter is a free diabetes game about telling a <strong>hypo</strong> (low blood glucose) from a <strong>high</strong>, and knowing when it’s an emergency. You get 15 signs, five of each kind, and every answer explains why.</p><p>It’s step 1 of our <a href="diabetes-training.html">free diabetes training</a> for schools, carers and families. Worried that someone may have diabetes but hasn’t been diagnosed? Take the <a href="do-i-have-diabetes-quiz.html">Do I have diabetes? quiz</a> instead.</p></section>
+<nav class="more-games" aria-label="More diabetes games"><a href="/">🎮 All diabetes games</a><a href="do-i-have-diabetes-quiz.html">Do I have diabetes? Quiz</a><a href="diabetes-training.html">Free diabetes training</a><a href="symptom-sorter.html">Symptom Sorter</a><a href="day-with-sam.html">A Day with Sam</a><a href="uk-gi-quiz.html">High or Low GI?</a><a href="type1-food-groups-quiz.html">Food Groups</a><a href="hybrid-closed-loop-quiz.html">Closed Loop Pumps</a><a href="type1-parent-quiz.html">Parent Skills</a><a href="indian-food-quiz.html">Asian Food Choices</a></nav>
 <script src="/language.js?v=20261102"></script>
 <script src="/pwa.js?v=20261004-2"></script>
 </body>
